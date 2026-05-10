@@ -1,0 +1,40 @@
+type User {
+  id: String!
+  name: String!
+  email: String!
+  password: String!
+  # You could add a field here to resolve devices, 
+  # but keeping it simple as per schema requirements usually implies explicit queries
+}
+
+type Device {
+  id: String!
+  userId: String!
+  name: String!
+  type: String! # laptop, smartphone, tablet, server
+  serialNumber: String!
+  status: String! # active, inactive, maintenance
+}
+
+type Query {
+  # User Queries
+  user(id: String!): User
+  users: [User!]!
+
+  # Device Queries
+  device(id: String!): Device
+  devices: [Device!]!
+  devicesByUser(userId: String!): [Device!]!
+}
+
+type Mutation {
+  # User Mutations
+  addUser(name: String!, email: String!, password: String!): User
+  updateUser(id: String!, name: String!, email: String!, password: String!): User
+  deleteUser(id: String!): Boolean!
+
+  # Device Mutations
+  addDevice(userId: String!, name: String!, type: String!, serialNumber: String!, status: String!): Device
+  updateDevice(id: String!, userId: String, name: String, type: String, serialNumber: String, status: String): Device
+  deleteDevice(id: String!): Boolean!
+}
